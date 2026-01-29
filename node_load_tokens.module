@@ -1,0 +1,51 @@
+<?php
+/**
+ * @file
+ * Module to provide chainable node tokens.
+ */
+
+/**
+ * Implements hook_token_info().
+ */
+function node_load_tokens_token_info() {
+  $info['types']['node-load'] = array(
+    'name' => t('Node load'),
+    'description' => t('Tokens for chaining [node:?] tokens from nodes specified by ID.'),
+  );
+
+  $info['tokens']['node-load']['nid:?'] = array(
+    'name' => t('Node from node ID'),
+    'description' => t('Provides node context for a node specified by its node ID that is chainable to any [node:?] token. For example, [node-load:NNN:title] provides the data that [node:title] does but with node NNN as the context.'),
+  );
+  return $info;
+}
+
+/**
+ * Implements hook_tokens().
+ */
+function node_load_tokens_tokens($type, $tokens, array $data = array(), array $options = array()) {
+  if ($type != 'node-load') {
+    return array();
+  }
+  $replacements = array();
+  foreach ($tokens as $old_key => $token) {
+    $parts = array_map('trim', explode(':', $old_key));
+    $nid = $parts[0];
+    $node = node_load($nid);
+    if (!$node) {
+      continue;
+    }
+    array_shift($parts);
+    $new_token = '[node:' . implode(':', $parts) . ']';
+    if ($new_token == '[node:title-link]') {
+      $replacements[$token] = l($node->title, 'node/' . $nid);
+    }
+    else {
+      $replacement = token_replace($new_token, array('node' => $node), $options);
+      if ($new_token != $replacement) {
+        $replacements[$token] = $replacement;
+      }
+    }
+  }
+  return $replacements;
+}

@@ -1,0 +1,4 @@
+type = module
+name = Node Load Tokens
+description = Provides chainable node tokens for nodes specified by their node ID.
+backdrop = 1.x
