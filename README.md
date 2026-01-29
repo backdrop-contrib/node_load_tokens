@@ -14,7 +14,7 @@ There are numerous `[node:?]` tokens available that give node fields and propert
 
 This module lets you use `[node:?]` tokens for any node by replacing `node:` with `node-load:NNN:` in the token, where `NNN` is the node ID of the node of interest.
 
-For example, `[node-load:NNN:title]` will give you the title of node `NNN`, the same way that `node:title]` would give the title if node `NNN` were in context. This works for every `[node:?]` token.
+For example, `[node-load:NNN:title]` will give you the title of node `NNN`, the same way that `[node:title]` would give the title if node `NNN` were in context. This works for every `[node:?]` token.
 
 In addition, we provde a new token: `[node-load:NNN:title-link]` provides the title text linked to the node page, just because it's useful.
 
