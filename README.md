@@ -1,7 +1,5 @@
 # Node Load Tokens
 
-## Description
-
 This module creates tokens that you can chain any `[node:?]` token to by specifying the node ID in the token argument.
 
 ## Prerequisites
